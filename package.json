@@ -1,5 +1,5 @@
 {
-  "name": "neuratalk",
+  "name": "fertify-ai",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -10,8 +10,10 @@
   },
   "dependencies": {
     "@headlessui/react": "^2.2.8",
+    "@hello-pangea/dnd": "^18.0.1",
     "@monaco-editor/react": "^4.7.0",
     "framer-motion": "^12.23.22",
+    "lucide-react": "^1.24.0",
     "millify": "^6.1.0",
     "monaco-editor": "^0.53.0",
     "next": "15.5.3",
