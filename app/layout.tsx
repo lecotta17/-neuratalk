@@ -1,44 +1,28 @@
-// app/layout.tsx
-"use client";
+import type { Metadata } from "next";
+import "./globals.css";
+import Providers from "./providers";
 
-import "./globals.css";            // <- voltou o CSS global ✨
-import Script from "next/script";
-import React from "react";
+export const metadata: Metadata = {
+  title: "fertify.ai — Plataforma para clínicas de fertilidade",
+  description:
+    "Gestão clínica FIV, agenda, educação, afiliados e financeiro em um só lugar.",
+};
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    <html lang="en">
-      <head />
-      {/* evita barulho de hidratação quando extensões alteram o <body> */}
-      <body suppressHydrationWarning>
-        {children}
-
-        {/* Intercom carregado após a página montar */}
-        <Script
-          id="intercom-all"
-          strategy="lazyOnload"
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.intercomSettings = { app_id: "ldyl0kdz" };
-              (function(){
-                var w=window, ic=w.Intercom;
-                if(typeof ic==="function"){ ic('reattach_activator'); ic('update', w.intercomSettings); }
-                else{
-                  var d=document, i=function(){ i.c(arguments); }; i.q=[]; i.c=function(args){ i.q.push(args); };
-                  w.Intercom=i;
-                  function l(){
-                    var s=d.createElement('script'); s.type='text/javascript'; s.async=true;
-                    s.src='https://widget.intercom.io/widget/ldyl0kdz';
-                    var x=d.getElementsByTagName('script')[0]; x.parentNode.insertBefore(s,x);
-                  }
-                  if(d.readyState==='complete'){ l(); }
-                  else if(w.attachEvent){ w.attachEvent('onload', l); }
-                  else { w.addEventListener('load', l, false); }
-                }
-              })();
-            `,
-          }}
+    <html lang="pt-BR" suppressHydrationWarning>
+      <head>
+        <link
+          href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap"
+          rel="stylesheet"
         />
+      </head>
+      <body suppressHydrationWarning>
+        <Providers>{children}</Providers>
       </body>
     </html>
   );
